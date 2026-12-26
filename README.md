@@ -16,6 +16,7 @@ The system scrapes competitor product pages, extracts structured data and sentim
 | 4 | `agents_phase4.py` | Synthesis agent that writes the strategic report |
 | 5 | `pipeline.py` | Orchestrates phases 1–4 |
 | 6 | `streamlit_app.py` | Streamlit web UI |
+| – | `export_docx.py` | Word (.docx) export of one or several reports; read-only, does not touch the analysis pipeline |
 
 Model: `groq/openai/gpt-oss-120b` on Groq's free tier (limit: 8,000 tokens per minute). The pipeline detects rate-limit errors and retries automatically with a minimum 62-second wait.
 
@@ -34,13 +35,20 @@ Model: `groq/openai/gpt-oss-120b` on Groq's free tier (limit: 8,000 tokens per m
    ```
    (or double-click `Pokreni_Analizu.bat` on Windows).
 
+## Export to Word
+
+After a research run finishes, the report can be downloaded as a Word (.docx) document. Several saved researches (products) can also be combined into one document from the sidebar ("Izvoz više istraživanja u Word"): the document has a cover page with an overview table, then one section per product (executive summary, competitor overview, market gaps, prioritized recommendations, notes on skipped pages).
+
 ## Tests
 
+Run from the project root:
+
 ```
-python test_edge_cases.py        # offline, no AI calls (16 checks)
-python test_full_pipeline.py     # real scraping and Groq calls (15 checks)
-python test_js_coverage.py       # scraping coverage over 15 sites (no Groq)
-python test_repeatability.py --session <ID> --runs 5
+python -m testovi.test_edge_cases        # offline, no AI calls (16 checks)
+python -m testovi.test_export            # offline, Word export (23 checks)
+python -m testovi.test_full_pipeline     # real scraping and Groq calls (15 checks)
+python -m testovi.test_js_coverage       # scraping coverage over 15 sites (no Groq)
+python -m testovi.test_repeatability --session <ID> --runs 5
 ```
 
 ## Evaluation
@@ -52,7 +60,7 @@ Output quality was evaluated with an LLM-as-a-judge approach (Zheng et al., 2023
 - Extraction check on 13 pages: product name 13/13, product match 13/13, price 12/13 (the one error exposed a scraper regex bug, since fixed).
 - Repeatability (10 runs over 4 pages): no failures; price, product match and sentiment largely stable; free-text wording varies.
 
-Evaluation helpers: `rerun_sessions.py` (re-run phases 3–4 over stored sessions), `make_labeling_sheet.py` (builds the Excel sheet for rating claims; needs `pip install -r requirements-eval.txt`).
+Evaluation helpers (in `evaluacija/`): `python -m evaluacija.rerun_sessions` (re-run phases 3–4 over stored sessions), `python -m evaluacija.make_labeling_sheet` (builds the Excel sheet for rating claims; needs `pip install -r requirements-eval.txt`).
 
 ## Known limitations
 

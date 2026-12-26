@@ -13,6 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 from data_model import list_sessions, load_session
+from export_docx import build_docx, item_from_result, item_from_saved, suggested_filename
 
 # performanse - VAZNO: run_research (iz pipeline.py) namerno NE uvozim
 # ovde gore. Taj lanac uvoza (pipeline -> agents_phase3/4 -> crewai) je
@@ -716,6 +717,18 @@ def render_excluded_pages(excluded_pages: list) -> None:
         )
 
 
+def render_export_button(items: list, key: str, label: str = "Izvezi u Word (.docx)") -> None:
+    # pravi .docx u memoriji i nudi ga kao preuzimanje - sav posao radi
+    # export_docx.py, ovde je samo dugme
+    st.download_button(
+        label,
+        data=build_docx(items),
+        file_name=suggested_filename(items),
+        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        key=key,
+    )
+
+
 def load_saved_report_and_analysis(session_id: str):
     report, analysis = None, None
     report_path = SESSIONS_DIR / f"{session_id}__report.json"
@@ -755,6 +768,20 @@ def main() -> None:
                     st.session_state["view_session_id"] = s["session_id"]
                     st.session_state.pop("last_result", None)
 
+            # zbirni izvoz: vise vec sacuvanih istrazivanja u JEDAN Word dokument
+            with st.expander("Izvoz više istraživanja u Word"):
+                options = {
+                    f"{s['product_name']} · {s['created_at'][:16].replace('T', ' ')}": s["session_id"]
+                    for s in sessions[:30]
+                }
+                chosen = st.multiselect("Izaberi istraživanja", list(options))
+                if chosen:
+                    try:
+                        items = [item_from_saved(options[c]) for c in chosen]
+                        render_export_button(items, key="export_history_multi", label="Izvezi izabrano u Word (.docx)")
+                    except FileNotFoundError:
+                        st.error("Neka od izabranih sesija nije pronađena na disku.")
+
     with st.form("research_form"):
         product_name = st.text_input(
             "Naziv proizvoda koji istražuješ",
@@ -788,6 +815,7 @@ def main() -> None:
             st.markdown(f"### {session.product_name}")
             report, analysis = load_saved_report_and_analysis(view_session_id)
             if report:
+                render_export_button([item_from_saved(view_session_id)], key="export_history_one")
                 render_report(report)
                 if analysis:
                     render_analysis_details(analysis)
@@ -800,6 +828,7 @@ def main() -> None:
     elif result:
         if result.status == "success":
             st.success(f"Istraživanje završeno — {result.usable_pages_count}/{result.total_urls} stranica iskorišćeno.")
+            render_export_button([item_from_result(result)], key="export_current")
             render_metrics(result.usable_pages_count, result.total_urls, len(result.report.get("recommendations", [])))
             render_skipped_pages(result.skipped_pages)
             render_excluded_pages(result.excluded_pages)
