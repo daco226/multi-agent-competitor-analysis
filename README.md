@@ -55,18 +55,18 @@ python -m testovi.test_repeatability --session <ID> --runs 5
 
 Output quality was evaluated with an LLM-as-a-judge approach (Zheng et al., 2023) plus a blind human check:
 
-- 210 claims from 8 sessions (13 pages) judged for groundedness in the page text: 71% fully grounded, 25% partially, 3.8% not grounded.
-- Blind human sample of 42 claims: 83% exact agreement with the judge (93% on grounded vs. not), Cohen's kappa 0.59.
+- 210 claims from 8 sessions (13 pages) judged for groundedness in the page text: 82% fully grounded, 16% partially, 2.4% not grounded.
+- Blind human sample of 42 claims: 74% exact agreement with the judge, Cohen's kappa 0.27 (25/28 on extracted facts, 6/14 on market gaps and recommendations).
 - Extraction check on 13 pages: product name 13/13, product match 13/13, price 12/13 (the one error exposed a scraper regex bug, since fixed).
 - Repeatability (10 runs over 4 pages): no failures; price, product match and sentiment largely stable; free-text wording varies.
 
-Evaluation helpers (in `evaluacija/`): `python -m evaluacija.rerun_sessions` (re-run phases 3–4 over stored sessions), `python -m evaluacija.make_labeling_sheet` (builds the Excel sheet for rating claims; needs `pip install -r requirements-eval.txt`).
+Evaluation helpers (in `testovi/`): `python -m testovi.rerun_sessions` (re-run phases 3–4 over stored sessions), `python -m testovi.make_labeling_sheet` (builds the Excel sheet for rating claims; needs `pip install -r requirements-test.txt`).
 
 ## Known limitations
 
 - Pages that render content with JavaScript, bot protection (HTTP 403) and age-verification pages are not handled well.
 - Small evaluation sample; single human rater.
-- Recommendations occasionally propose new product features instead of communication changes (about 10% in the sample).
+- Recommendations occasionally propose new product features instead of communication changes.
 
 ## Repository notes
 
