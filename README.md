@@ -60,7 +60,7 @@ Output quality was evaluated with an LLM-as-a-judge approach (Zheng et al., 2023
 - Extraction check on 13 pages: product name 13/13, product match 13/13, price 12/13 (the one error exposed a scraper regex bug, since fixed).
 - Repeatability (10 runs over 4 pages): no failures; price, product match and sentiment largely stable; free-text wording varies.
 
-Evaluation helpers (in `testovi/`): `python -m testovi.rerun_sessions` (re-run phases 3–4 over stored sessions), `python -m testovi.make_labeling_sheet` (builds the Excel sheet for rating claims; needs `pip install -r requirements-test.txt`).
+Evaluation helpers (in `testovi/`): `python -m testovi.rerun_sessions` (re-run phases 3–4 over stored sessions), `python -m testovi.make_labeling_sheet` (builds the Excel sheet for rating claims; needs `pip install -r requirements-eval.txt`).
 
 ## Known limitations
 
