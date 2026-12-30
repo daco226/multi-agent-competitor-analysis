@@ -31,22 +31,22 @@ SAMPLE_URLS = [
     "https://www.apotekajankovic.rs/ben-anna-natural-deodorant-green-fusion-40g",
     # ovaj vec potvrdjeno NE RADI (iz ranijih testova)
     "https://www.dm.rs/p/d/1693982/balea-5in1-protection-anti-transpirant-sprej",
-    # novi kandidati - elektronika
+    # elektronika
     "https://www.tehnomanija.rs/telefoni-smart-satovi-i-tableti/mobilni-telefoni/smart-telefoni/apple-iphone-18-pro-256-gb-burgundy-1269320",
-    "https://www.tehnomanija.rs/tv-foto-audio-i-video/televizori/smart-tv/philips-smart-televizor-50pus8010-12-1246828",
-    "https://www.winwin.rs/",  # zameni konkretnim proizvodom ako mi treba precizniji rezultat
-    # namestaj - veliki medjunarodni lanci, cesto JS-teski
-    "https://www.jysk.rs/",
-    "https://www.ikea.com/rs/sr/",
-    "https://www.emmezeta.rs/",
+    "https://www.winwin.rs/it-gaming/laptopovi/laptop-racunari-za-svakodnevnu-upotrebu/lenovo-laptop-82lx00bfya-15-6-intel-celeron-n4500-8-gb-256-gb-ssd-intel-uhd-1214806",
+    # namestaj
+    "https://jysk.rs/spavaca-soba/duseci/duseci-od-pene/dusek-od-pene-150x180cm-jora",
+    "https://www.ikea.com/rs/sr/p/billy-biblioteka-bela-50263838/",
+    "https://www.emmezeta.rs/ugaona-garnitura-premium-l-monolith-92-1218439.html",
     # moda / obuca
-    "https://www.deichmann.com/rs-sr/",
-    "https://www.intersport.rs/",
-    # marketplace / oglasnik stil (obicno server-rendered)
-    "https://www.kupindo.com/",
-    "https://www.limundo.com/",
+    "https://www.deichmann.com/sr-rs/p/puma-patike-siva-104001",
+    "https://www.intersport.rs/patike-za-trcanje/muske-patike-za-trcanje-nike-vomero-18.html",
+    # marketplace / oglasnik stil
+    "https://www.kupindo.com/Ostalo/86031095_PRODAJA-KNJIGA",
+    "https://ananas.rs/proizvod/stapni-usisivac-120-w-600-ml-beli/1752495",
     # knjige
-    "https://www.delfi.rs/",
+    "https://delfi.rs/knjige/90011-na-drini-cuprija-knjiga-delfi-knjizare.html",
+    "https://www.knjizare-vulkan.rs/asertivnost-motivacija-samopostovanje/161327-mit-o-normalnom",
 ]
 
 
